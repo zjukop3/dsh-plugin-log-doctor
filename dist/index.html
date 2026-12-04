@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="粘贴安装或更新失败的日志，在本地查看错误原因和下一步。">
+  <meta name="referrer" content="no-referrer">
+  <title>DSH 插件安装诊断</title>
+  <link rel="stylesheet" href="/dsh-plugin-log-doctor/app.css">
+</head>
+<body>
+  <main>
+    <header><small>DeepSeek Harness / 插件工具</small><h1>DSH 插件安装诊断</h1><p>粘贴安装或更新失败的日志，在本地查看错误原因和下一步。</p></header>
+    <form id="form">
+  <label class="field" for="source">安装或更新日志</label>
+  <textarea id="source" maxlength="65000" rows="8" required spellcheck="false" placeholder="粘贴报错和前后几行，例如 ERR_PNPM_FETCH_404"></textarea>
+  <div class="actions"><button>诊断日志</button><button type="button" class="secondary" id="clear">清空</button></div>
+</form>
+<div class="examples" aria-label="示例日志">
+  <span>试用示例</span>
+  <button type="button" class="secondary" data-example="registry-404">Registry 404</button>
+  <button type="button" class="secondary" data-example="already-installed">更新回滚</button>
+  <button type="button" class="secondary" data-example="build-policy">构建脚本被拦</button>
+</div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="result" aria-label="结果" hidden></section>
+    <footer>日志只在当前浏览器解析，不上传或保存。</footer>
+  </main>
+  <script type="module" src="/dsh-plugin-log-doctor/app.js"></script>
+</body>
+</html>

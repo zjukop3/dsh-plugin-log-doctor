@@ -1,0 +1,53 @@
+{
+  "name": "dsh-plugin-log-doctor",
+  "version": "0.1.0",
+  "description": "Diagnose DeepSeek Harness plugin installation and update errors from logs, locally in your browser.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "dist",
+    "shared/host.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "docs/index.html"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "plugin-install",
+    "pnpm",
+    "doctor"
+  ],
+  "author": "zjukop3",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/zjukop3/dsh-plugin-log-doctor/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zjukop3/dsh-plugin-log-doctor.git"
+  },
+  "homepage": "https://zjukop3.github.io/dsh-plugin-log-doctor/",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

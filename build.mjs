@@ -1,17 +1,19 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { build } from 'esbuild'
+import { diagnose, examples } from './core.js'
 import config from './page.js'
 
 const name = 'dsh-plugin-log-doctor'
 const base = '/' + name
-const html = (styles, code, footer = '') => `<!doctype html>
+const site = 'https://zjukop3.github.io/dsh-plugin-log-doctor/'
+const html = (styles, code, footer = '', guide = '') => `<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${config.description}">
   <meta name="referrer" content="no-referrer">
-  <title>${config.title}</title>
+  <title>${config.title}${guide ? ' · 安装失败、更新回滚和 pnpm 报错排查' : ''}</title>${guide ? `\n  <link rel="canonical" href="${site}">` : ''}
   ${styles}
 </head>
 <body>
@@ -19,7 +21,7 @@ const html = (styles, code, footer = '') => `<!doctype html>
     <header><small>DeepSeek Harness / 插件工具</small><h1>${config.title}</h1><p>${config.description}</p></header>
     ${config.content}
     <p id="status" role="status" aria-live="polite"></p>
-    <section id="result" aria-label="结果" hidden></section>
+    <section id="result" aria-label="结果" hidden></section>${guide ? '\n    ' + guide : ''}
     <footer>${config.footer}${footer}</footer>
   </main>
   ${code}
@@ -47,12 +49,32 @@ export function apply(ctx) {
   )),
 ])
 const [css, app] = await Promise.all(['css', 'js'].map(extension => readFile('dist/app.' + extension, 'utf8')))
+const guideCases = [
+  ['registry-404', 'ERR_PNPM_FETCH_404', examples['registry-404']],
+  ['already-installed', 'already-installed', examples['already-installed']],
+  ['unresolved-bundle', 'cannot resolve profile bundle', 'cannot resolve profile bundle'],
+  ['build-policy', 'ERR_PNPM_IGNORED_BUILDS', examples['build-policy']],
+  ['release-age', 'minimumReleaseAge', 'ERR_PNPM_NO_MATURE_MATCHING_VERSION'],
+]
+const guide = `<section class="guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">常见 DSH 插件安装错误</h2>
+  ${guideCases.map(([id, code, example]) => {
+    const { primary } = diagnose(example)
+    return `<article id="${id}">
+      <h3><code>${code}</code></h3>
+      <p>${primary.reason} ${primary.steps[0]}</p>${primary.reference ? `\n      <p><a href="${primary.reference}">查看对应的 DeepSeek Harness 社区案例</a></p>` : ''}
+    </article>`
+  }).join('\n  ')}
+  <p><a href="#source">粘贴完整日志诊断其他错误</a></p>
+</section>`
 await writeFile('docs/index.html', html(
-  `<style>${css}</style>`,
+  `<style>${css}
+    .guide { margin-top:2rem; }
+    .guide article { border-top:1px solid var(--line); padding:.75rem 0; }
+    .guide h3, .guide p { margin:.45rem 0; }
+    .guide h3 { overflow-wrap:anywhere; }
+  </style>`,
   `<script type="module">${app.replaceAll('</script', '<\\/script')}</script>`,
-  `<p><a href="https://github.com/zjukop3/dsh-plugin-log-doctor#readme">源码与安装说明</a> · <a href="https://www.npmjs.com/package/dsh-plugin-log-doctor">npm 发布页</a></p>
-  <details>
-    <summary>可识别哪些安装错误？</summary>
-    <p>ERR_PNPM_FETCH_404、already-installed、cannot resolve profile bundle、ERR_PNPM_TARBALL_INTEGRITY、0.0.0-stage 版本不匹配、minimumReleaseAge 发布限制、ERR_PNPM_IGNORED_BUILDS、ERR_PNPM_NO_MATCHING_VERSION 和 registry 连接错误。</p>
-  </details>`,
+  '<p><a href="https://github.com/zjukop3/dsh-plugin-log-doctor#readme">源码与安装说明</a> · <a href="https://www.npmjs.com/package/dsh-plugin-log-doctor">npm 发布页</a></p>',
+  guide,
 ))

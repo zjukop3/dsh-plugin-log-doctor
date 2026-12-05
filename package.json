@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-log-doctor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Diagnose DeepSeek Harness plugin installation and update errors from logs, locally in your browser.",
   "type": "module",
   "main": "./dist/index.js",

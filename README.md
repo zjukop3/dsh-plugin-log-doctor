@@ -17,10 +17,10 @@ dsh plugin --profile web add github:zjukop3/dsh-plugin-log-doctor
 也可以从 [npm](https://www.npmjs.com/package/dsh-plugin-log-doctor) 安装已发布版本：
 
 ```sh
-dsh plugin --profile web add --registry https://registry.npmjs.org dsh-plugin-log-doctor@0.1.0
+dsh plugin --profile web add --registry https://registry.npmjs.org dsh-plugin-log-doctor@0.1.1
 ```
 
-打开该 profile 的 DSH Web 服务，并在其地址后输入 `/dsh-plugin-log-doctor/`。使用「插件 → 发现」时，添加 [DSH 工作流索引 0.1.1](https://fastly.jsdelivr.net/npm/dsh-workflow-lab-index@0.1.1/index.json)，然后搜索「DSH 插件安装诊断」。
+打开该 profile 的 DSH Web 服务，并在其地址后输入 `/dsh-plugin-log-doctor/`。使用「插件 → 发现」时，添加 [DSH 工作流索引 0.1.2](https://fastly.jsdelivr.net/npm/dsh-workflow-lab-index@0.1.2/index.json)，然后搜索「DSH 插件安装诊断」。
 
 ## 收录的错误
 
